@@ -33,11 +33,11 @@ export function Logo({ variant = "dark", className = "", showIcon = true }: Logo
         </div>
       )}
       <div className="flex flex-col leading-none">
-        <span className={`text-lg font-light tracking-wide ${textColor}`}>
+        <span className={`text-2xl font-semibold tracking-wide ${textColor}`}>
           Escazu
         </span>
-        <span className={`text-xs uppercase tracking-[0.25em] ${accentColor} font-medium`}>
-          Wood Works
+        <span className={`text-sm uppercase tracking-[0.25em] ${accentColor} font-medium`}>
+          WoodWorks
         </span>
       </div>
     </div>

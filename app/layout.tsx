@@ -16,7 +16,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Escazu Wood Works and Contracting | Premium Craftsmanship in Costa Rica',
+  title: 'EscazuWoodworks and Contracting | Premium Craftsmanship in Costa Rica',
   description: 'Custom woodwork, remodeling, and property services in Costa Rica. Premium craftsmanship for homes, real estate companies, and foreign property owners.',
   generator: 'v0.app',
   icons: {
