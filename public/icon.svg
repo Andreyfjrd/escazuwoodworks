@@ -1,0 +1,24 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #1a0e06; }
+      .mark { stroke: #c4956a; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1a0e06; }
+      .mark { stroke: #c4956a; }
+    }
+  </style>
+  <rect class="bg" width="180" height="180" rx="36" />
+  <!-- Wood grain / tree rings mark (scaled from 24x24 logo to fit 180x180) -->
+  <g transform="translate(90, 90)">
+    <!-- Center trunk line -->
+    <line class="mark" x1="0" y1="-60" x2="0" y2="60" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Outer rings -->
+    <path class="mark" d="M0 -45c-22 0-37 15-37 45s15 45 37 45" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path class="mark" d="M0 -45c22 0 37 15 37 45s-15 45-37 45" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Inner rings -->
+    <path class="mark" d="M0 -27c-14 0-22 11-22 27s8 27 22 27" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path class="mark" d="M0 -27c14 0 22 11 22 27s-8 27-22 27" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
