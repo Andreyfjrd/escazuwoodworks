@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import { Playfair_Display, Cormorant_Garamond, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/context/language-context'
 import './globals.css'
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+})
+
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
 })
 
@@ -16,16 +24,10 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'EscazuWoodworks and Contracting | Premium Craftsmanship in Costa Rica',
-  description: 'Custom woodwork, remodeling, and property services in Costa Rica. Premium craftsmanship for homes, real estate companies, and foreign property owners.',
-  generator: 'v0.app',
+  title: 'Escazu Woodworks | Bespoke Woodwork & Canadian Craftsmanship in Costa Rica',
+  description: 'Custom cabinetry, bespoke furniture, and architectural woodwork crafted to Canadian standards. Luxury interiors for discerning homeowners across Costa Rica.',
   icons: {
-    icon: [
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     apple: '/apple-icon.png',
   },
 }
@@ -36,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} bg-background`}>
-      <body className="font-serif antialiased">
+    <html lang="en" className={`${playfair.variable} ${cormorant.variable} ${inter.variable} bg-background`}>
+      <body className="font-sans antialiased">
         <LanguageProvider>
           {children}
         </LanguageProvider>

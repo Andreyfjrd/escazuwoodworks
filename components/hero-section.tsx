@@ -2,110 +2,122 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, ChevronDown } from "lucide-react"
-import { WoodAccent } from "@/components/wood-accent"
+import { ArrowRight, ArrowDown } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 
 export function HeroSection() {
   const { t } = useLanguage()
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Image */}
+    <section id="home" className="relative h-screen min-h-[700px] flex flex-col overflow-hidden">
+      {/* ─── Background Image ─── */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero-woodwork.jpg"
           alt="Premium custom woodwork interior"
           fill
-          className="object-cover"
+          className="object-cover scale-105"
+          style={{ animation: "slow-drift 20s ease-in-out infinite alternate" }}
           priority
         />
-        <div className="absolute inset-0 bg-linear-to-r from-foreground/95 via-foreground/70 to-foreground/30" />
-        <div className="absolute inset-0 bg-linear-to-t from-foreground/50 via-transparent to-foreground/20" />
+        {/* Cinematic gradient overlays */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+        {/* Warm bronze tint */}
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 20% 60%, rgba(58,36,24,0.4) 0%, transparent 70%)" }} />
       </div>
 
-      {/* Decorative Wood Accent - Top Right */}
-      <div className="absolute top-0 right-0 z-10 hidden lg:block">
-        <WoodAccent variant="corner" className="rotate-90" />
-      </div>
+      {/* ─── Main Content ─── */}
+      <div className="relative z-10 flex-1 flex items-center">
+        <div className="w-full container mx-auto px-6 lg:px-16 pt-28">
+          <div className="max-w-5xl">
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 lg:px-12 pt-32 pb-32">
-        <div className="max-w-4xl">
-          {/* Tagline with wood accent */}
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-12 h-px bg-linear-to-r from-accent to-transparent" />
-            <p className="text-primary-foreground/70 uppercase tracking-[0.4em] text-xs font-medium animate-fade-up">
-              {t.hero.tagline}
-            </p>
-          </div>
+            {/* Eyebrow */}
+            <div className="flex items-center gap-5 mb-10 animate-luxury-fade animation-delay-200">
+              <div
+                className="h-px bg-gradient-to-r from-[#8B5E34] to-transparent animate-line-draw animation-delay-300"
+                style={{ width: "48px" }}
+              />
+              <span className="eyebrow text-[#DCC9A6]/80">
+                {t.hero.tagline}
+              </span>
+            </div>
 
-          <div className="overflow-hidden mb-10">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-light text-primary-foreground leading-[0.95] tracking-tight animate-fade-up animation-delay-100">
-              <span className="block">{t.hero.title1}</span>
-              <span className="block mt-1">{t.hero.title2}</span>
-              <span className="block mt-1 italic font-normal text-primary-foreground/90">{t.hero.title3}</span>
-            </h1>
-          </div>
+            {/* Headline */}
+            <div className="mb-8 overflow-hidden">
+              <h1
+                className="font-serif font-light text-[#F7F5F2] leading-[0.88] tracking-tight"
+                style={{ fontSize: "clamp(4rem, 10vw, 9.5rem)" }}
+              >
+                <span className="block animate-luxury-reveal animation-delay-300">
+                  {t.hero.title1}
+                </span>
+                <span className="block italic text-[#DCC9A6] animate-luxury-reveal animation-delay-500">
+                  {t.hero.title2}
+                </span>
+              </h1>
+            </div>
 
-          <div className="overflow-hidden mb-14">
-            <p className="text-lg md:text-xl text-primary-foreground/70 max-w-xl leading-relaxed animate-fade-up animation-delay-200">
+            {/* Subheadline */}
+            <p
+              className="font-sans font-light text-[#F7F5F2]/60 leading-relaxed max-w-lg mb-12 animate-luxury-reveal animation-delay-600"
+              style={{ fontSize: "clamp(1rem, 1.5vw, 1.2rem)" }}
+            >
               {t.hero.subtitle}
             </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up animation-delay-300">
-            <Button
-              asChild
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 px-10 py-7 rounded-none text-[13px] font-medium tracking-[0.15em] uppercase group transition-all duration-300"
-            >
-              <Link href="#projects">
-                {t.hero.viewPortfolio}
-                <ArrowRight className="ml-3 h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-300" />
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-4 animate-luxury-reveal animation-delay-700">
+              <Link
+                href="#contact"
+                className="group inline-flex items-center gap-3 bg-[#8B5E34] text-[#F7F5F2] px-10 py-[18px] font-sans text-[11px] font-medium tracking-[0.35em] uppercase transition-all duration-500 hover:bg-[#7a5230] hover:gap-5 self-start"
+              >
+                {t.hero.cta1}
+                <ArrowRight className="w-4 h-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-primary-foreground/30 text-primary-foreground bg-transparent hover:bg-primary-foreground/10 hover:border-primary-foreground/50 px-10 py-7 rounded-none text-[13px] font-medium tracking-[0.15em] uppercase transition-all duration-300"
-            >
-              <Link href="#contact">{t.hero.requestConsultation}</Link>
-            </Button>
+              <Link
+                href="#projects"
+                className="inline-flex items-center gap-3 border border-[#F7F5F2]/25 text-[#F7F5F2]/80 px-10 py-[18px] font-sans text-[11px] font-medium tracking-[0.35em] uppercase transition-all duration-500 hover:border-[#DCC9A6]/50 hover:text-[#F7F5F2] self-start"
+              >
+                {t.hero.cta2}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Stats Bar */}
-      <div className="absolute bottom-0 left-0 right-0 z-10 bg-foreground/40 backdrop-blur-sm border-t border-primary-foreground/10">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="flex items-center justify-between py-6">
-            <div className="hidden md:flex items-center gap-16">
+      {/* ─── Bottom Bar ─── */}
+      <div className="relative z-10 border-t border-[#F7F5F2]/10 animate-luxury-fade animation-delay-1000">
+        <div className="container mx-auto px-6 lg:px-16">
+          <div className="flex items-center justify-between py-6 md:py-8">
+
+            {/* Stats */}
+            <div className="hidden md:flex items-center gap-12 lg:gap-16">
               <div className="text-center">
-                <p className="text-3xl font-light text-primary-foreground">15+</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 mt-1">{t.hero.yearsExperience}</p>
+                <p className="font-serif font-light text-[#F7F5F2] text-3xl lg:text-4xl">15+</p>
+                <p className="eyebrow text-[#F7F5F2]/45 mt-1">{t.hero.yearsExperience}</p>
               </div>
-              <div className="w-px h-10 bg-primary-foreground/20" />
+              <div className="w-px h-10 bg-[#F7F5F2]/15" />
               <div className="text-center">
-                <p className="text-3xl font-light text-primary-foreground">500+</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 mt-1">{t.hero.projectsCompleted}</p>
+                <p className="font-serif font-light text-[#F7F5F2] text-3xl lg:text-4xl">500+</p>
+                <p className="eyebrow text-[#F7F5F2]/45 mt-1">{t.hero.projectsCompleted}</p>
               </div>
-              <div className="w-px h-10 bg-primary-foreground/20" />
+              <div className="w-px h-10 bg-[#F7F5F2]/15" />
               <div className="text-center">
-                <p className="text-3xl font-light text-primary-foreground">100%</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60 mt-1">{t.hero.clientSatisfaction}</p>
+                <p className="font-serif font-light text-[#F7F5F2] text-3xl lg:text-4xl">100%</p>
+                <p className="eyebrow text-[#F7F5F2]/45 mt-1">{t.hero.clientSatisfaction}</p>
               </div>
             </div>
 
-            {/* Scroll Indicator */}
+            {/* Scroll indicator */}
             <Link
               href="#services"
-              className="flex items-center gap-3 text-primary-foreground/60 hover:text-primary-foreground/80 transition-colors group ml-auto"
+              className="ml-auto flex items-center gap-3 text-[#F7F5F2]/50 hover:text-[#DCC9A6] transition-colors duration-300 group"
             >
-              <span className="text-xs uppercase tracking-[0.2em]">{t.hero.explore}</span>
-              <ChevronDown className="w-5 h-5 animate-bounce" />
+              <span className="eyebrow">{t.hero.explore}</span>
+              <div className="w-10 h-10 border border-[#F7F5F2]/20 flex items-center justify-center group-hover:border-[#DCC9A6]/40 transition-colors duration-300">
+                <ArrowDown className="w-4 h-4 animate-bounce" />
+              </div>
             </Link>
           </div>
         </div>

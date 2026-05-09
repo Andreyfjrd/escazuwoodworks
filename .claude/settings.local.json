@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "PowerShell(cd \"c:\\\\Users\\\\afaja\\\\OneDrive\\\\Documentos\\\\escazuwoodworks\"; $env:PATH = \".\\\\node_modules\\\\.bin;\" + $env:PATH; npx --no-install next build 2>&1 | Select-Object -First 100)"
+    ]
+  }
+}

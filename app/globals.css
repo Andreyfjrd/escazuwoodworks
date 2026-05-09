@@ -4,81 +4,72 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Refined luxury warm palette */
-  --background: oklch(0.985 0.003 80);
-  --foreground: oklch(0.18 0.025 40);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.025 40);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.025 40);
-  --primary: oklch(0.28 0.04 45);
-  --primary-foreground: oklch(0.97 0.005 80);
-  --secondary: oklch(0.96 0.008 80);
-  --secondary-foreground: oklch(0.28 0.04 45);
-  --muted: oklch(0.95 0.008 80);
-  --muted-foreground: oklch(0.45 0.02 45);
-  --accent: oklch(0.48 0.07 50);
-  --accent-foreground: oklch(0.97 0.005 80);
+  /* ─── Escazu Woodworks Luxury Palette ─── */
+  --background: oklch(0.971 0.007 82);        /* #F7F5F2 — warm cream */
+  --foreground: oklch(0.082 0 0);              /* #0F0F0F — obsidian */
+  --card: oklch(0.971 0.007 82);
+  --card-foreground: oklch(0.082 0 0);
+  --popover: oklch(0.971 0.007 82);
+  --popover-foreground: oklch(0.082 0 0);
+  --primary: oklch(0.218 0.038 40);            /* #3A2418 — deep wood */
+  --primary-foreground: oklch(0.971 0.007 82); /* cream on dark */
+  --secondary: oklch(0.950 0.010 78);          /* light warm */
+  --secondary-foreground: oklch(0.218 0.038 40);
+  --muted: oklch(0.942 0.010 78);
+  --muted-foreground: oklch(0.450 0.022 45);
+  --accent: oklch(0.479 0.079 51);             /* #8B5E34 — warm bronze */
+  --accent-foreground: oklch(0.971 0.007 82);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.01 80);
-  --input: oklch(0.92 0.01 80);
-  --ring: oklch(0.48 0.07 50);
-  --chart-1: oklch(0.55 0.08 55);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.22 0.02 45);
-  --sidebar-primary: oklch(0.35 0.05 55);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0.01 75);
-  --sidebar-accent-foreground: oklch(0.35 0.05 55);
-  --sidebar-border: oklch(0.88 0.015 75);
-  --sidebar-ring: oklch(0.55 0.08 55);
+  --border: oklch(0.895 0.014 78);
+  --input: oklch(0.895 0.014 78);
+  --ring: oklch(0.479 0.079 51);
+
+  /* ─── Extended luxury tokens ─── */
+  --sand: oklch(0.827 0.043 76);               /* #DCC9A6 — warm sand */
+  --charcoal: oklch(0.143 0 0);                /* #1C1C1C — deep charcoal */
+  --obsidian: oklch(0.082 0 0);                /* #0F0F0F — near black */
+
+  --radius: 0.125rem;
+
+  --sidebar: oklch(0.971 0.007 82);
+  --sidebar-foreground: oklch(0.218 0.038 40);
+  --sidebar-primary: oklch(0.479 0.079 51);
+  --sidebar-primary-foreground: oklch(0.971 0.007 82);
+  --sidebar-accent: oklch(0.942 0.010 78);
+  --sidebar-accent-foreground: oklch(0.479 0.079 51);
+  --sidebar-border: oklch(0.895 0.014 78);
+  --sidebar-ring: oklch(0.479 0.079 51);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.082 0 0);
+  --foreground: oklch(0.971 0.007 82);
+  --card: oklch(0.143 0 0);
+  --card-foreground: oklch(0.971 0.007 82);
+  --popover: oklch(0.143 0 0);
+  --popover-foreground: oklch(0.971 0.007 82);
+  --primary: oklch(0.971 0.007 82);
+  --primary-foreground: oklch(0.082 0 0);
+  --secondary: oklch(0.200 0 0);
+  --secondary-foreground: oklch(0.971 0.007 82);
+  --muted: oklch(0.200 0 0);
+  --muted-foreground: oklch(0.700 0 0);
+  --accent: oklch(0.479 0.079 51);
+  --accent-foreground: oklch(0.971 0.007 82);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --border: oklch(0.250 0 0);
+  --input: oklch(0.250 0 0);
+  --ring: oklch(0.479 0.079 51);
 }
 
 @theme inline {
-  --font-sans: 'Cormorant Garamond', 'Georgia', serif;
-  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-sans-body), 'Inter', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Cormorant Garamond', 'Georgia', serif;
+  --font-display: var(--font-display), 'Playfair Display', 'Cormorant Garamond', serif;
+  --font-mono: 'Geist Mono', monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -98,15 +89,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-obsidian: var(--obsidian);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -123,14 +114,67 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.02em;
   }
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
-/* Premium animations */
+/* ─── Cinematic Animations ─── */
+
+@keyframes luxury-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes luxury-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes luxury-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes slow-drift {
+  from { transform: translateY(0) scale(1.05); }
+  to { transform: translateY(-20px) scale(1.05); }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -143,12 +187,8 @@ html {
 }
 
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes scale-in {
@@ -160,6 +200,27 @@ html {
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* ─── Animation classes ─── */
+
+.animate-luxury-reveal {
+  animation: luxury-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-luxury-fade {
+  animation: luxury-fade 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-luxury-scale {
+  animation: luxury-scale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-line-draw {
+  animation: line-draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-fade-up {
@@ -174,40 +235,75 @@ html {
   animation: scale-in 0.5s ease-out forwards;
 }
 
-.animation-delay-100 {
-  animation-delay: 100ms;
+/* ─── Animation delays ─── */
+.animation-delay-100  { animation-delay: 100ms; }
+.animation-delay-200  { animation-delay: 200ms; }
+.animation-delay-300  { animation-delay: 300ms; }
+.animation-delay-400  { animation-delay: 400ms; }
+.animation-delay-500  { animation-delay: 500ms; }
+.animation-delay-600  { animation-delay: 600ms; }
+.animation-delay-700  { animation-delay: 700ms; }
+.animation-delay-800  { animation-delay: 800ms; }
+.animation-delay-1000 { animation-delay: 1000ms; }
+.animation-delay-1200 { animation-delay: 1200ms; }
+
+/* ─── Luxury text selection ─── */
+::selection {
+  background: oklch(0.479 0.079 51 / 0.2);
+  color: oklch(0.082 0 0);
 }
 
-.animation-delay-200 {
-  animation-delay: 200ms;
+/* ─── Premium scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.971 0.007 82);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.827 0.043 76);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.479 0.079 51);
 }
 
-.animation-delay-300 {
-  animation-delay: 300ms;
+/* ─── Eyebrow label utility ─── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
 }
 
-.animation-delay-400 {
-  animation-delay: 400ms;
-}
-
-/* Premium section dividers */
+/* ─── Section divider ─── */
 .section-divider {
   position: relative;
 }
-
 .section-divider::before {
   content: '';
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
+  width: 48px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, oklch(0.48 0.07 50), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.479 0.079 51), transparent);
 }
 
-/* Luxury text selection */
-::selection {
-  background: oklch(0.48 0.07 50 / 0.2);
-  color: oklch(0.18 0.025 40);
+/* ─── Luxury image hover ─── */
+.img-zoom-container {
+  overflow: hidden;
+}
+.img-zoom-container img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-container:hover img {
+  transform: scale(1.06);
+}
+
+/* ─── Form inputs override ─── */
+input, textarea, select {
+  border-radius: 0 !important;
 }

@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useEffect, useState } from "react"
-import { Quote } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 
 export function TestimonialsSection() {
@@ -11,69 +10,95 @@ export function TestimonialsSection() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 }
+      ([entry]) => { if (entry.isIntersecting) setIsVisible(true) },
+      { threshold: 0.08 }
     )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-32 md:py-40 bg-background relative overflow-hidden">
-      {/* Decorative accent */}
-      <div className="absolute right-0 top-1/4 w-24 h-px bg-linear-to-l from-accent/40 to-transparent" />
-
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-20">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="w-8 h-px bg-accent" />
-              <p className={`text-accent uppercase tracking-[0.4em] text-xs font-medium transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                {t.testimonials.eyebrow}
-              </p>
-              <div className="w-8 h-px bg-accent" />
+    <section
+      ref={sectionRef}
+      className="bg-primary text-primary-foreground overflow-hidden"
+    >
+      {/* ─── Featured Quote ─── */}
+      <div className="py-24 md:py-32 border-b border-primary-foreground/10">
+        <div className="container mx-auto px-6 lg:px-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <div
+              className={`flex items-center justify-center gap-4 mb-10 transition-all duration-700 ${isVisible ? "opacity-100" : "opacity-0"}`}
+            >
+              <div className="w-8 h-px bg-[#8B5E34]" />
+              <span className="eyebrow text-[#DCC9A6]/60">{t.testimonials.eyebrow}</span>
+              <div className="w-8 h-px bg-[#8B5E34]" />
             </div>
-            <h2 className={`text-4xl md:text-5xl lg:text-6xl font-light text-foreground leading-[1.1] tracking-tight transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-              {t.testimonials.title1} <span className="italic">{t.testimonials.title2}</span>
-            </h2>
-          </div>
 
-          {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Large italic quote */}
+            <blockquote
+              className={`font-serif italic text-primary-foreground/90 leading-[1.2] tracking-tight mb-10 transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.8rem)" }}
+            >
+              &ldquo;{t.testimonials.featured.quote}&rdquo;
+            </blockquote>
+
+            <div className={`transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+              <p className="font-sans font-medium text-primary-foreground text-base">
+                {t.testimonials.featured.author}
+              </p>
+              <p className="font-sans text-[#DCC9A6]/60 text-sm mt-1">
+                {t.testimonials.featured.role} &mdash; {t.testimonials.featured.location}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── Section Header ─── */}
+      <div className="container mx-auto px-6 lg:px-16 pt-20 pb-12">
+        <h2
+          className={`font-serif font-light text-primary-foreground leading-[0.92] tracking-tight transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+          style={{ fontSize: "clamp(2.2rem, 4vw, 3.8rem)" }}
+        >
+          {t.testimonials.title1}{" "}
+          <span className="italic text-[#DCC9A6]">{t.testimonials.title2}</span>
+        </h2>
+      </div>
+
+      {/* ─── Testimonials Grid ─── */}
+      <div className="border-t border-primary-foreground/10">
+        <div className="container mx-auto px-6 lg:px-16 pb-24 md:pb-32">
+          <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-primary-foreground/10">
             {t.testimonials.items.map((testimonial, index) => (
               <div
                 key={index}
-                className={`group bg-secondary/30 p-8 lg:p-10 transition-all duration-700 hover:bg-secondary/50 relative ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${200 + index * 100}ms` }}
+                className={`group p-8 md:p-10 hover:bg-primary-foreground/5 transition-all duration-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+                style={{ transitionDelay: `${300 + index * 100}ms` }}
               >
-                {/* Quote icon */}
-                <Quote className="w-10 h-10 text-accent/20 mb-6 rotate-180" strokeWidth={1} />
+                {/* Open quote mark */}
+                <span
+                  className="font-serif text-[#8B5E34]/40 block mb-6 select-none"
+                  style={{ fontSize: "5rem", lineHeight: "1" }}
+                  aria-hidden
+                >
+                  &ldquo;
+                </span>
 
-                <blockquote className="text-foreground text-[17px] leading-relaxed mb-10">
+                <blockquote className="font-sans text-primary-foreground/75 text-[16px] leading-[1.8] mb-8">
                   {testimonial.quote}
                 </blockquote>
 
-                <div className="pt-6 border-t border-border/50">
-                  <p className="font-medium text-foreground">{testimonial.author}</p>
-                  <p className="text-muted-foreground text-sm mt-1">
+                <div className="pt-5 border-t border-primary-foreground/15">
+                  <p className="font-sans font-medium text-primary-foreground text-sm">
+                    {testimonial.author}
+                  </p>
+                  <p className="font-sans text-primary-foreground/50 text-[13px] mt-0.5">
                     {testimonial.role}
                   </p>
-                  <p className="text-accent/70 text-sm mt-1">
+                  <p className="eyebrow text-[#8B5E34]/70 mt-2">
                     {testimonial.location}
                   </p>
                 </div>
-
-                {/* Corner accent */}
-                <div className="absolute bottom-0 right-0 w-12 h-12 border-b border-r border-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             ))}
           </div>

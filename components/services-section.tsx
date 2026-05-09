@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 
 export function ServicesSection() {
@@ -10,90 +10,91 @@ export function ServicesSection() {
   const [isVisible, setIsVisible] = useState(false)
   const { t } = useLanguage()
 
-  const numbers = ["01", "02", "03", "04", "05", "06"]
-
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
+      ([entry]) => { if (entry.isIntersecting) setIsVisible(true) },
       { threshold: 0.1 }
     )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      id="services"
-      className="py-32 md:py-40 bg-background relative overflow-hidden"
-    >
-      {/* Decorative accent */}
-      <div className="absolute right-0 top-1/3 w-32 h-px bg-linear-to-l from-accent/40 to-transparent" />
+    <section ref={sectionRef} id="services" className="py-32 md:py-44 bg-background overflow-hidden">
+      <div className="container mx-auto px-6 lg:px-16">
 
-      <div className="container mx-auto px-6 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          {/* Header */}
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 mb-20">
-            <div>
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-8 h-px bg-accent" />
-                <p className={`text-accent uppercase tracking-[0.4em] text-xs font-medium transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                  {t.services.eyebrow}
-                </p>
-              </div>
-              <h2 className={`text-4xl md:text-5xl lg:text-6xl font-light text-foreground leading-[1.1] tracking-tight transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                {t.services.title1} <br className="hidden md:block" />
-                <span className="italic">{t.services.title2}</span>
-              </h2>
+        {/* ─── Header ─── */}
+        <div className="grid lg:grid-cols-12 gap-12 mb-20 md:mb-28">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-4 mb-8">
+              <div
+                className={`h-px bg-accent transition-all duration-700 ${isVisible ? "w-10" : "w-0"}`}
+              />
+              <span className={`eyebrow text-accent transition-all duration-700 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+                {t.services.eyebrow}
+              </span>
             </div>
-            <div className="flex items-end">
-              <p className={`text-muted-foreground text-lg md:text-xl leading-relaxed transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-                {t.services.subtitle}
-              </p>
-            </div>
+            <h2
+              className={`font-serif font-light text-foreground leading-[0.92] tracking-tight transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ fontSize: "clamp(2.8rem, 5vw, 5rem)" }}
+            >
+              {t.services.title1}
+              <br />
+              <span className="italic">{t.services.title2}</span>
+            </h2>
           </div>
-
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
-            {t.services.items.map((service, index) => (
-              <Link
-                href="#contact"
-                key={index}
-                className={`group bg-background p-8 md:p-10 hover:bg-secondary/50 transition-all duration-500 relative ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                style={{ transitionDelay: `${300 + index * 80}ms` }}
-              >
-                {/* Number */}
-                <span className="text-[11px] font-medium text-accent/60 tracking-[0.2em] mb-6 block">
-                  {numbers[index]}
-                </span>
-
-                <h3 className="text-xl md:text-2xl font-light text-foreground mb-4 tracking-tight group-hover:text-accent transition-colors duration-300">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed text-[15px] mb-6">
-                  {service.description}
-                </p>
-
-                {/* Arrow on hover */}
-                <div className="flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0">
-                  <span className="text-xs uppercase tracking-[0.15em] font-medium">{t.services.learnMore}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-
-                {/* Corner accent on hover */}
-                <div className="absolute bottom-0 right-0 w-0 h-0 border-b-40 border-r-40 border-b-accent/20 border-r-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </Link>
-            ))}
+          <div className="lg:col-span-5 lg:col-start-8 flex items-end">
+            <p className={`font-sans text-muted-foreground leading-relaxed text-lg transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+              {t.services.subtitle}
+            </p>
           </div>
         </div>
+
+        {/* ─── Services Editorial List ─── */}
+        <div className="border-t border-border/60">
+          {t.services.items.map((service, index) => (
+            <Link
+              href="#contact"
+              key={index}
+              className={`group flex items-start md:items-center justify-between gap-6 md:gap-12 py-8 md:py-10 border-b border-border/60 hover:border-accent/40 transition-all duration-500 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+              style={{ transitionDelay: `${200 + index * 80}ms` }}
+            >
+              {/* Number */}
+              <span className="eyebrow text-accent/50 group-hover:text-accent transition-colors duration-300 flex-shrink-0 hidden sm:block w-8">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              {/* Title + Description */}
+              <div className="flex-1 grid md:grid-cols-2 gap-3 md:gap-8">
+                <h3
+                  className="font-serif font-light text-foreground group-hover:text-accent transition-colors duration-400"
+                  style={{ fontSize: "clamp(1.4rem, 2.2vw, 2rem)" }}
+                >
+                  {service.title}
+                </h3>
+                <p className="font-sans text-muted-foreground text-[15px] leading-relaxed hidden md:block self-center">
+                  {service.description}
+                </p>
+              </div>
+
+              {/* Arrow */}
+              <div className="flex-shrink-0 w-11 h-11 border border-border/60 group-hover:border-accent group-hover:bg-accent flex items-center justify-center transition-all duration-300">
+                <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-accent-foreground transition-colors duration-300" />
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* ─── Bottom accent ─── */}
+        <div className={`mt-16 flex items-center gap-5 transition-all duration-700 delay-700 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+          <div className="w-10 h-px bg-accent/40" />
+          <span className="eyebrow text-muted-foreground">
+            {t.services.learnMore} — <Link href="#contact" className="text-accent hover:underline underline-offset-4">info@escazuwoodworks.com</Link>
+          </span>
+        </div>
+
       </div>
     </section>
   )
