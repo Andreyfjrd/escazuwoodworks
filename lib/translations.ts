@@ -193,6 +193,7 @@ export const translations = {
         "Canadian-Standard Craftsmanship",
         "15+ Years of Experience",
         "Bilingual Team",
+        "Legal Entity / Individual Capacity",
       ],
     },
     footer: {
@@ -204,7 +205,6 @@ export const translations = {
       servicesTitle: "Services",
       companyTitle: "Company",
       copyright: "All rights reserved.",
-      crafted: "Crafted with care in Costa Rica",
       services: [
         { label: "Bespoke Cabinetry", href: "#services" },
         { label: "Custom Furniture", href: "#services" },
@@ -422,6 +422,7 @@ export const translations = {
         "Artesanía Estándar Canadiense",
         "15+ Años de Experiencia",
         "Equipo Bilingüe",
+        "Persona jurídica / A título personal",
       ],
     },
     footer: {
@@ -433,7 +434,6 @@ export const translations = {
       servicesTitle: "Servicios",
       companyTitle: "Empresa",
       copyright: "Todos los derechos reservados.",
-      crafted: "Elaborado con cuidado en Costa Rica",
       services: [
         { label: "Gabinetes a Medida", href: "#services" },
         { label: "Muebles a Medida", href: "#services" },

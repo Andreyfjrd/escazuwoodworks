@@ -77,7 +77,7 @@ export function ContactSection() {
 
             {/* WhatsApp CTA */}
             <a
-              href="https://wa.me/50600000000"
+              href="https://wa.me/50672399669?text=Buen%20d%C3%ADa%2C%20me%20pongo%20en%20contacto%20para%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20y%20coordinar%20una%20consulta%20inicial.%20Quedo%20a%20su%20disposici%C3%B3n."
               target="_blank"
               rel="noopener noreferrer"
               className={`group flex items-center gap-5 p-5 border border-green-500/20 bg-green-500/5 hover:bg-green-500/10 hover:border-green-500/30 transition-all duration-300 mb-8 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
@@ -105,7 +105,7 @@ export function ContactSection() {
                 <Phone className="w-4 h-4 text-[#8B5E34] flex-shrink-0" />
                 <div>
                   <p className="eyebrow text-primary-foreground/40 mb-0.5">{t.contact.phone}</p>
-                  <p className="font-sans text-primary-foreground/80 text-[15px]">+506 0000 0000</p>
+                  <p className="font-sans text-primary-foreground/80 text-[15px]">+506 7239 9669</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -196,7 +196,7 @@ export function ContactSection() {
                   <Input
                     id="phone"
                     type="tel"
-                    placeholder="+506 0000 0000"
+                    placeholder="+506 7239 9669"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="bg-secondary/50 border-border/60 h-12 text-sm focus:border-accent focus-visible:ring-0 transition-colors font-sans"

@@ -135,8 +135,6 @@ export function Footer() {
               &copy; {new Date().getFullYear()} Escazu Woodworks. {t.footer.copyright}
             </p>
             <div className="flex items-center gap-4 text-primary-foreground/35 text-[13px]">
-              <span className="font-sans">{t.footer.crafted}</span>
-              <span className="text-primary-foreground/20">·</span>
               <a
                 href="https://github.com/Andreyfjrd"
                 target="_blank"
@@ -145,10 +143,10 @@ export function Footer() {
                 aria-label="Designed by FD"
               >
                 <Image
-                  src="/images/fd.png"
-                  alt="FD"
-                  width={18}
-                  height={18}
+                  src="/images/tfl-transparent.png"
+                  alt="TFL"
+                  width={72}
+                  height={72}
                   className="object-contain invert"
                 />
               </a>
